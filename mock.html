@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Interview Preparation</title>
+<style>
+body{
+font-family: Arial;
+background:#f4f4f4;
+text-align:center;
+}
+
+.container{
+width:500px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+button{
+padding:10px 20px;
+background:blue;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+#timer{
+color:red;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Interview Preparation Mock Test</h2>
+
+<p id="timer">Time Left: 60 sec</p>
+
+<form id="quizForm">
+
+<p>1. What does HTML stand for?</p>
+<input type="radio" name="q1" value="a"> Hyper Text Markup Language<br>
+<input type="radio" name="q1" value="b"> High Transfer Machine Language<br>
+<input type="radio" name="q1" value="c"> Home Tool Markup Language<br>
+
+<p>2. Which language is used for styling web pages?</p>
+<input type="radio" name="q2" value="a"> HTML<br>
+<input type="radio" name="q2" value="b"> CSS<br>
+<input type="radio" name="q2" value="c"> Python<br>
+
+<p>3. Which is a programming language?</p>
+<input type="radio" name="q3" value="a"> JavaScript<br>
+<input type="radio" name="q3" value="b"> HTML<br>
+<input type="radio" name="q3" value="c"> CSS<br>
+
+<br>
+<button type="button" onclick="checkAnswers()">Submit</button>
+
+</form>
+
+<h3 id="result"></h3>
+
+</div>
+
+<script>
+
+let time = 60;
+
+let timer = setInterval(function(){
+time--;
+document.getElementById("timer").innerText="Time Left: "+time+" sec";
+
+if(time==0){
+clearInterval(timer);
+checkAnswers();
+}
+
+},1000);
+
+function checkAnswers(){
+
+let score=0;
+
+let q1=document.querySelector('input[name="q1"]:checked');
+let q2=document.querySelector('input[name="q2"]:checked');
+let q3=document.querySelector('input[name="q3"]:checked');
+
+if(q1 && q1.value=="a") score++;
+if(q2 && q2.value=="b") score++;
+if(q3 && q3.value=="a") score++;
+
+document.getElementById("result").innerHTML="Your Score: "+score+" / 3";
+
+}
+
+</script>
+
+</body>
+</html>
